@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>시연 · 지유 시간표</title>
+<meta name="description" content="시연·지유 주간 시간표와 체크리스트">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="시연·지유 시간표">
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface-sub: #F1EFE9;
+    --text: #1B1C19;
+    --text-muted: #72746C;
+    --border: rgba(27, 28, 25, 0.09);
+    --shadow: 0 2px 12px rgba(27, 28, 25, 0.04);
+
+    --siyeon: #1F946E;
+    --siyeon-soft: #E7F6F0;
+    --siyeon-line: #BCE6D6;
+
+    --jiyu: #D65384;
+    --jiyu-soft: #FCECF2;
+    --jiyu-line: #F5C2D6;
+
+    --term: #2563EB;
+    --term-soft: #EBF2FE;
+    --vac: #D97706;
+    --vac-soft: #FEF3C7;
+
+    --cat-school: #6E7378;
+    --cat-school-bg: #EFF0F2;
+    --cat-english: #D65384;
+    --cat-english-bg: #FCECF2;
+    --cat-math: #B87D0E;
+    --cat-math-bg: #FDF5DF;
+    --cat-essay: #1F946E;
+    --cat-essay-bg: #E7F6F0;
+    --cat-sports: #1E7EB5;
+    --cat-sports-bg: #E4F3FA;
+    --cat-art: #8448C2;
+    --cat-art-bg: #F3ECFA;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141513;
+      --surface: #1E201C;
+      --surface-sub: #272924;
+      --text: #F2F1EC;
+      --text-muted: #989A91;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+
+      --siyeon: #42C99C;
+      --siyeon-soft: rgba(66, 201, 156, 0.14);
+      --siyeon-line: rgba(66, 201, 156, 0.35);
+
+      --jiyu: #F282AC;
+      --jiyu-soft: rgba(242, 130, 172, 0.14);
+      --jiyu-line: rgba(242, 130, 172, 0.35);
+
+      --term: #6BA1FF;
+      --term-soft: rgba(107, 161, 255, 0.16);
+      --vac: #FBBF24;
+      --vac-soft: rgba(251, 191, 36, 0.16);
+
+      --cat-school: #A7ACB2;
+      --cat-school-bg: rgba(167, 172, 178, 0.14);
+      --cat-english: #F282AC;
+      --cat-english-bg: rgba(242, 130, 172, 0.16);
+      --cat-math: #F0B642;
+      --cat-math-bg: rgba(240, 182, 66, 0.16);
+      --cat-essay: #42C99C;
+      --cat-essay-bg: rgba(66, 201, 156, 0.16);
+      --cat-sports: #55B8F0;
+      --cat-sports-bg: rgba(85, 184, 240, 0.16);
+      --cat-art: #BA87F2;
+      --cat-art-bg: rgba(186, 135, 242, 0.16);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+
+  .app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* LEVEL 1: Header + Compact Term Switch */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .date-sub {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .term-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2372746C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 28px 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* LEVEL 2: Primary Navigation (Underline Tabs — no boxes) */
+  .nav-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .nav-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 2px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .nav-tab.active {
+    color: var(--text);
+    font-weight: 800;
+  }
+
+  .nav-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2.5px;
+    background: var(--text);
+    border-radius: 2px;
+  }
+
+  /* LEVEL 3: Context Row (Light Day Strip + Inline Kid Text Filter) */
+  .sub-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .day-strip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .day-dot-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .day-dot-btn.today::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--term);
+  }
+
+  .day-dot-btn.active {
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .day-dot-btn.active.today::after {
+    background: var(--bg);
+  }
+
+  .kid-text-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .kid-link {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 2px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .kid-link.active {
+    color: var(--text);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .dot-siyeon, .dot-jiyu {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .dot-siyeon { background: var(--siyeon); }
+  .dot-jiyu { background: var(--jiyu); }
+
+  .notice-line {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--term);
+    margin: -6px 0 12px;
+  }
+
+  /* LEVEL 4: Kid Boards (Clear Visual Separation) */
+  .kids-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .kids-columns.both {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .kid-board {
+    background: var(--surface);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .kid-board-banner {
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--siyeon-soft);
+    border-bottom: 1px solid var(--siyeon-line);
+  }
+
+  .kid-board.jiyu .kid-board-banner {
+    background: var(--jiyu-soft);
+    border-bottom-color: var(--jiyu-line);
+  }
+
+  .kid-title {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  .kid-name {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 19px;
+    color: var(--siyeon);
+  }
+
+  .kid-board.jiyu .kid-name {
+    color: var(--jiyu);
+  }
+
+  .kid-meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .progress-mini {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .kid-board-body {
+    padding: 12px 14px 14px;
+  }
+
+  /* Schedule Rows (Clean list dividers, not nested buttons) */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sched-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+    transition: opacity 0.15s;
+  }
+
+  .sched-row:last-child {
+    border-bottom: none;
+  }
+
+  .sched-row.now {
+    background: var(--term-soft);
+    margin: 0 -8px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border-bottom-color: transparent;
+  }
+
+  .sched-row.done {
+    opacity: 0.45;
+  }
+
+  .sched-row.done .sched-title {
+    text-decoration: line-through;
+  }
+
+  .time-col {
+    flex-shrink: 0;
+    width: 68px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  .time-col .start {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    display: block;
+  }
+
+  .sched-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sched-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sched-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .cat-chip {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .cat-school { background: var(--cat-school-bg); color: var(--cat-school); }
+  .cat-english { background: var(--cat-english-bg); color: var(--cat-english); }
+  .cat-math { background: var(--cat-math-bg); color: var(--cat-math); }
+  .cat-essay { background: var(--cat-essay-bg); color: var(--cat-essay); }
+  .cat-sports { background: var(--cat-sports-bg); color: var(--cat-sports); }
+  .cat-art { background: var(--cat-art-bg); color: var(--cat-art); }
+
+  .now-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--term);
+    color: #fff;
+  }
+
+  .sched-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .check-circle {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.8px solid var(--border);
+    background: transparent;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sched-row.done .check-circle {
+    background: var(--siyeon);
+    border-color: var(--siyeon);
+    color: #fff;
+  }
+
+  .kid-board.jiyu .sched-row.done .check-circle {
+    background: var(--jiyu);
+    border-color: var(--jiyu);
+  }
+
+  .del-link {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .empty-state {
+    padding: 18px 8px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .empty-state p {
+    margin: 0 0 10px;
+  }
+
+  .text-action {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 0 0;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .text-action.accent {
+    color: var(--term);
+    font-weight: 700;
+  }
+
+  /* Inline Add Form */
+  .add-form {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--surface-sub);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .add-form input, .add-form select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .btn-primary {
+    border: none;
+    background: var(--text);
+    color: var(--bg);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-ghost {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Weekly View */
+  .week-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 720px) {
+    .week-grid {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+  }
+
+  .week-day-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .week-day-col.is-today {
+    border-color: var(--term);
+  }
+
+  .week-day-title {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 16px;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .week-item {
+    padding: 6px 8px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    border-left: 3px solid transparent;
+    background: var(--bg);
+  }
+
+  .week-item.siyeon { border-left-color: var(--siyeon); }
+  .week-item.jiyu { border-left-color: var(--jiyu); }
+
+  .week-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-muted);
+  }
+
+  .week-item-name {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* Checklist & Contacts */
+  .cl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .cl-body {
+    padding: 10px 14px 14px;
+  }
+
+  .cl-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cl-row:last-child { border-bottom: none; }
+
+  .cl-row.done .cl-text {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .cl-row.done .check-circle {
+    background: var(--siyeon);
+    border-color: var(--siyeon);
+    color: #fff;
+  }
+
+  .cl-card.jiyu .cl-row.done .check-circle {
+    background: var(--jiyu);
+    border-color: var(--jiyu);
+  }
+
+  .cl-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .cl-add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .cl-add-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-name {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .contact-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .call-link {
+    text-decoration: none;
+    color: var(--term);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .footer-ask {
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- LEVEL 1: Title + Compact Term Switch -->
+  <header class="header">
+    <div class="title-wrap">
+      <h1>시연 · 지유 시간표</h1>
+      <p class="date-sub" id="todayLabel"></p>
+    </div>
+    <select class="term-select" id="termSelect" aria-label="기간 선택">
+      <option value="school">학기중</option>
+      <option value="vacation">방학중</option>
+    </select>
+  </header>
+
+  <!-- LEVEL 2: Primary Underline Navigation -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-view="today">오늘</button>
+    <button class="nav-tab" data-view="week">주간표</button>
+    <button class="nav-tab" data-view="more">체크 · 학원</button>
+  </nav>
+
+  <!-- LEVEL 3: Context Controls (Day Strip + Inline Kid Filter) -->
+  <div class="sub-toolbar" id="subToolbar">
+    <div class="day-strip" id="dayStrip"></div>
+    <div class="kid-text-filter">
+      <button class="kid-link active" data-kid="all">전체</button>
+      <button class="kid-link" data-kid="siyeon"><span class="dot-siyeon"></span>시연</button>
+      <button class="kid-link" data-kid="jiyu"><span class="dot-jiyu"></span>지유</button>
+    </div>
+  </div>
+
+  <!-- VIEW: TODAY -->
+  <section id="view-today">
+    <div id="weekendNotice" class="notice-line hidden"></div>
+    <div class="kids-columns both" id="todayColumns"></div>
+  </section>
+
+  <!-- VIEW: WEEK -->
+  <section id="view-week" class="hidden">
+    <div class="week-grid" id="weekGrid"></div>
+  </section>
+
+  <!-- VIEW: CHECKLIST & CONTACTS -->
+  <section id="view-more" class="hidden">
+    <div class="cl-card">
+      <div class="kid-board-banner">
+        <div class="kid-title">
+          <span class="kid-name">시연이 체크리스트</span>
+          <span class="kid-meta">6학년</span>
+        </div>
+      </div>
+      <div class="cl-body">
+        <div id="cl-siyeon"></div>
+        <div class="cl-add-row">
+          <input type="text" id="cl-input-siyeon" placeholder="할 일 추가...">
+          <button class="btn-primary" onclick="addChecklist('siyeon')">추가</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cl-card jiyu">
+      <div class="kid-board-banner">
+        <div class="kid-title">
+          <span class="kid-name">지유 체크리스트</span>
+          <span class="kid-meta">2학년</span>
+        </div>
+      </div>
+      <div class="cl-body">
+        <div id="cl-jiyu"></div>
+        <div class="cl-add-row">
+          <input type="text" id="cl-input-jiyu" placeholder="할 일 추가...">
+          <button class="btn-primary" onclick="addChecklist('jiyu')">추가</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cl-card">
+      <div class="kid-board-banner" style="background: var(--siyeon-soft); border-bottom-color: var(--siyeon-line);">
+        <div class="kid-title">
+          <span class="kid-name">시연이 운동학원 후보</span>
+          <span class="kid-meta">집에서 거리 기준</span>
+        </div>
+      </div>
+      <div class="cl-body">
+        <div class="contact-row">
+          <div>
+            <div class="contact-name">해운대 강남복싱클럽</div>
+            <div class="contact-num">도보 5분 (300m) · 세실로27번길 11 · 051-704-8006</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-shrink:0;">
+            <a class="call-link" href="https://place.map.kakao.com/17091962">지도</a>
+            <a class="call-link" href="tel:0517048006">전화</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const DAYS = [
+  { key: 'mon', label: '월', full: '월요일' },
+  { key: 'tue', label: '화', full: '화요일' },
+  { key: 'wed', label: '수', full: '수요일' },
+  { key: 'thu', label: '목', full: '목요일' },
+  { key: 'fri', label: '금', full: '금요일' }
+];
+
+const BASE_SCHEDULES = [
+  // 시연이 - 학기중 (6-2 시간표)
+  ...['mon','tue','wed','thu'].map(d => ({
+    id: `siy-sch-school-${d}`, kid: 'siyeon', term: 'school', day: d, start: '14:20', end: '14:20',
+    title: '6교시 하교', cat: 'school', note: '~2:20 6교시'
+  })),
+  { id: 'siy-sch-school-fri', kid: 'siyeon', term: 'school', day: 'fri', start: '13:30', end: '13:30', title: '5교시 하교', cat: 'school', note: '~1:30 5교시' },
+  { id: 'siy-sch-eng-mon', kid: 'siyeon', term: 'school', day: 'mon', start: '15:00', end: '16:30', title: '영어학원', cat: 'english' },
+  { id: 'siy-sch-math-tue', kid: 'siyeon', term: 'school', day: 'tue', start: '15:00', end: '16:30', title: '수학학원', cat: 'math' },
+  { id: 'siy-sch-eng-wed', kid: 'siyeon', term: 'school', day: 'wed', start: '15:00', end: '16:30', title: '영어학원', cat: 'english' },
+  { id: 'siy-sch-math-thu', kid: 'siyeon', term: 'school', day: 'thu', start: '15:00', end: '16:30', title: '수학학원', cat: 'math' },
+  { id: 'siy-sch-eng-fri', kid: 'siyeon', term: 'school', day: 'fri', start: '15:00', end: '16:30', title: '영어학원', cat: 'english' },
+
+  // 시연이 - 방학중 (6학년 여름방학 시간표)
+  ...['mon','tue','wed','thu','fri'].map(d => ({
+    id: `siy-vac-wake-${d}`, kid: 'siyeon', term: 'vacation', day: d, start: '11:00', end: '12:00',
+    title: '일어나기', cat: 'school', note: '방학 루틴'
+  })),
+  ...['mon','tue','wed','thu','fri'].map(d => ({
+    id: `siy-vac-lunch-${d}`, kid: 'siyeon', term: 'vacation', day: d, start: '12:00', end: '13:00',
+    title: '점심먹기', cat: 'school', note: '방학 루틴'
+  })),
+  { id: 'siy-vac-essay-mon', kid: 'siyeon', term: 'vacation', day: 'mon', start: '13:00', end: '14:00', title: '뮤엠 논술', cat: 'essay' },
+  { id: 'siy-vac-eng-mon', kid: 'siyeon', term: 'vacation', day: 'mon', start: '14:00', end: '15:30', title: '영어학원', cat: 'english' },
+  { id: 'siy-vac-math-tue', kid: 'siyeon', term: 'vacation', day: 'tue', start: '13:00', end: '16:00', title: '수학학원', cat: 'math' },
+  { id: 'siy-vac-essay-wed', kid: 'siyeon', term: 'vacation', day: 'wed', start: '13:00', end: '14:00', title: '뮤엠 논술', cat: 'essay' },
+  { id: 'siy-vac-eng-wed', kid: 'siyeon', term: 'vacation', day: 'wed', start: '14:00', end: '15:30', title: '영어학원', cat: 'english' },
+  { id: 'siy-vac-math-thu', kid: 'siyeon', term: 'vacation', day: 'thu', start: '13:00', end: '16:00', title: '수학학원', cat: 'math' },
+  { id: 'siy-vac-box-thu', kid: 'siyeon', term: 'vacation', day: 'thu', start: '18:00', end: '19:00', title: '복싱', cat: 'sports' },
+  { id: 'siy-vac-eng-fri', kid: 'siyeon', term: 'vacation', day: 'fri', start: '14:00', end: '15:30', title: '영어학원', cat: 'english' },
+  { id: 'siy-vac-box-fri', kid: 'siyeon', term: 'vacation', day: 'fri', start: '18:00', end: '19:00', title: '복싱', cat: 'sports' },
+
+  // 지유 - 학기중 (2학년 시간표)
+  { id: 'jiy-sch-mon', kid: 'jiyu', term: 'school', day: 'mon', start: '12:10', end: '12:50', title: '4교시 후 점심시간', cat: 'school', note: '~12:10 4교시' },
+  { id: 'jiy-tkd-mon', kid: 'jiyu', term: 'school', day: 'mon', start: '13:00', end: '14:00', title: '태권도학원', cat: 'sports' },
+  { id: 'jiy-eng-mon', kid: 'jiyu', term: 'school', day: 'mon', start: '14:00', end: '15:00', title: '영어학원', cat: 'english' },
+
+  { id: 'jiy-sch-tue', kid: 'jiyu', term: 'school', day: 'tue', start: '13:30', end: '13:30', title: '5교시 하교', cat: 'school', note: '~1:30 5교시' },
+  { id: 'jiy-eng-tue', kid: 'jiyu', term: 'school', day: 'tue', start: '14:00', end: '15:00', title: '영어학원', cat: 'english' },
+  { id: 'jiy-art-tue', kid: 'jiyu', term: 'school', day: 'tue', start: '15:00', end: '16:00', title: '미술학원', cat: 'art' },
+
+  { id: 'jiy-sch-wed', kid: 'jiyu', term: 'school', day: 'wed', start: '13:30', end: '13:30', title: '5교시 하교', cat: 'school', note: '~1:30 5교시' },
+  { id: 'jiy-eng-wed', kid: 'jiyu', term: 'school', day: 'wed', start: '14:00', end: '15:00', title: '영어학원', cat: 'english' },
+  { id: 'jiy-art-wed', kid: 'jiyu', term: 'school', day: 'wed', start: '15:00', end: '16:00', title: '미술학원', cat: 'art' },
+
+  { id: 'jiy-sch-thu', kid: 'jiyu', term: 'school', day: 'thu', start: '13:30', end: '13:30', title: '5교시 하교', cat: 'school', note: '~1:30 5교시' },
+  { id: 'jiy-eng-thu', kid: 'jiyu', term: 'school', day: 'thu', start: '14:00', end: '15:00', title: '영어학원', cat: 'english' },
+  { id: 'jiy-tkd-thu', kid: 'jiyu', term: 'school', day: 'thu', start: '15:00', end: '16:00', title: '태권도 학원', cat: 'sports' },
+
+  { id: 'jiy-sch-fri', kid: 'jiyu', term: 'school', day: 'fri', start: '12:10', end: '12:50', title: '4교시 후 점심시간', cat: 'school', note: '~12:10 4교시' },
+  { id: 'jiy-tkd-fri', kid: 'jiyu', term: 'school', day: 'fri', start: '13:00', end: '14:00', title: '태권도 학원', cat: 'sports' },
+  { id: 'jiy-math-fri', kid: 'jiyu', term: 'school', day: 'fri', start: '16:00', end: '17:00', title: '눈높이 수학', cat: 'math' }
+];
+
+const CAT_LABEL = {
+  school: '학교·생활',
+  english: '영어',
+  math: '수학',
+  essay: '논술',
+  sports: '운동',
+  art: '미술'
+};
+
+const DEFAULT_CHECKLISTS = {
+  siyeon: [
+    { id: 'siy-cl-1', text: '능률보카 중학 기본 외우기' },
+    { id: 'siy-cl-2', text: '운동학원 알아보기' }
+  ],
+  jiyu: [{ id: 'jiy-cl-1', text: '새로운 것 도전하기' }]
+};
+
+const now = new Date();
+const yyyy = now.getFullYear();
+const mm = String(now.getMonth() + 1).padStart(2, '0');
+const dd = String(now.getDate()).padStart(2, '0');
+const todayDateStr = `${yyyy}-${mm}-${dd}`;
+const dow = now.getDay();
+const isWeekend = (dow === 0 || dow === 6);
+const todayDayKey = isWeekend ? 'mon' : DAYS[dow - 1].key;
+
+let activeTerm = sessionStorage.getItem('active_term') || 'school';
+let activeView = sessionStorage.getItem('view') || 'today';
+let activeKid = sessionStorage.getItem('kid') || 'all';
+let activeDay = sessionStorage.getItem('day') || todayDayKey;
+let openAddFor = null;
+
+function formatTodayHeader() {
+  const koDays = ['일', '월', '화', '수', '목', '금', '토'];
+  return `${yyyy}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${koDays[dow]})`;
+}
+
+function getCustomSchedules() {
+  try {
+    return JSON.parse(localStorage.getItem('custom_schedules') || '[]');
+  } catch { return []; }
+}
+
+function saveCustomSchedules(list) {
+  localStorage.setItem('custom_schedules', JSON.stringify(list));
+}
+
+function getAllSchedules() {
+  return [...BASE_SCHEDULES, ...getCustomSchedules()]
+    .filter(s => (s.term || 'school') === activeTerm)
+    .sort((a, b) => a.start.localeCompare(b.start));
+}
+
+function isDone(id, dayKey) {
+  const dateRef = (dayKey === todayDayKey && !isWeekend) ? todayDateStr : `preview-${dayKey}`;
+  return localStorage.getItem(`done_${dateRef}_${id}`) === '1';
+}
+
+function toggleDone(id, dayKey) {
+  const dateRef = (dayKey === todayDayKey && !isWeekend) ? todayDateStr : `preview-${dayKey}`;
+  const key = `done_${dateRef}_${id}`;
+  if (localStorage.getItem(key) === '1') {
+    localStorage.removeItem(key);
+  } else {
+    localStorage.setItem(key, '1');
+  }
+  render();
+}
+
+function getTimeStatus(item, dayKey) {
+  if (isWeekend || dayKey !== todayDayKey) return null;
+  const curMin = now.getHours() * 60 + now.getMinutes();
+  const [sh, sm] = item.start.split(':').map(Number);
+  const [eh, em] = item.end.split(':').map(Number);
+  const sMin = sh * 60 + sm;
+  const eMin = eh * 60 + em;
+  if (curMin >= sMin && curMin < eMin) return 'now';
+  if (sMin - curMin > 0 && sMin - curMin <= 40) return 'soon';
+  return null;
+}
+
+function renderDayStrip() {
+  const wrap = document.getElementById('dayStrip');
+  wrap.innerHTML = DAYS.map(d => {
+    const cls = ['day-dot-btn'];
+    if (d.key === activeDay) cls.push('active');
+    if (!isWeekend && d.key === todayDayKey) cls.push('today');
+    return `<button class="${cls.join(' ')}" onclick="setDay('${d.key}')">${d.label}</button>`;
+  }).join('');
+
+  const notice = document.getElementById('weekendNotice');
+  if (activeView === 'today' && isWeekend && activeDay === 'mon') {
+    notice.textContent = '주말이에요 · 월요일 일정을 미리 보여드려요';
+    notice.classList.remove('hidden');
+  } else {
+    notice.classList.add('hidden');
+  }
+}
+
+function renderKidSection(kid) {
+  const isSiyeon = kid === 'siyeon';
+  const name = isSiyeon ? '시연이' : '지유';
+  const grade = isSiyeon ? '6학년' : '2학년';
+  const termLabel = activeTerm === 'school' ? '학기중' : '방학중';
+
+  const all = getAllSchedules().filter(s => s.kid === kid && s.day === activeDay);
+  const totalForKidInTerm = getAllSchedules().filter(s => s.kid === kid).length;
+  const doneCount = all.filter(s => isDone(s.id, activeDay)).length;
+
+  let bodyHtml = '';
+  if (all.length > 0) {
+    bodyHtml = `<div class="timeline">` + all.map(item => {
+      const done = isDone(item.id, activeDay);
+      const status = getTimeStatus(item, activeDay);
+      const timeText = item.start === item.end
+        ? `<span class="start">${item.start}</span>`
+        : `<span class="start">${item.start}</span>~ ${item.end}`;
+
+      const badge = status === 'now'
+        ? '<span class="now-badge">진행 중</span>'
+        : status === 'soon'
+          ? '<span class="now-badge">곧 시작</span>'
+          : '';
+
+      const delBtn = item.custom
+        ? `<button class="del-link" title="삭제" onclick="deleteCustom('${item.id}')">×</button>`
+        : '';
+
+      return `
+        <div class="sched-row ${done ? 'done' : ''} ${status ? 'now' : ''}">
+          <div class="time-col">${timeText}</div>
+          <div class="sched-body">
+            <div class="sched-title-row">
+              <span class="sched-title">${escapeHtml(item.title)}</span>
+              <span class="cat-chip cat-${item.cat}">${CAT_LABEL[item.cat] || '기타'}</span>
+              ${badge}
+            </div>
+            ${item.note ? `<div class="sched-note">${escapeHtml(item.note)}</div>` : ''}
+          </div>
+          ${delBtn}
+          <button class="check-circle" onclick="toggleDone('${item.id}', '${activeDay}')" aria-label="완료 체크">✓</button>
+        </div>
+      `;
+    }).join('') + `</div>`;
+  } else if (totalForKidInTerm === 0) {
+    bodyHtml = `
+      <div class="empty-state">
+        <p>${name} <strong>${termLabel}</strong> 시간표가 아직 비어 있어요.</p>
+      </div>
+    `;
+  } else {
+    bodyHtml = `<div class="empty-state"><p>이 요일에는 일정이 없어요.</p></div>`;
+  }
+
+  const addBox = openAddFor === kid ? `
+    <div class="add-form">
+      <input type="text" id="add-title-${kid}" placeholder="학원/일정 이름 (예: 피아노)">
+      <div class="form-row">
+        <input type="time" id="add-start-${kid}" value="16:00">
+        <input type="time" id="add-end-${kid}" value="17:00">
+      </div>
+      <div class="form-row">
+        <select id="add-cat-${kid}">
+          <option value="english">영어</option>
+          <option value="math">수학</option>
+          <option value="essay">논술</option>
+          <option value="sports">운동</option>
+          <option value="art">미술</option>
+          <option value="school">학교·생활</option>
+        </select>
+        <input type="text" id="add-note-${kid}" placeholder="메모 (선택)">
+      </div>
+      <div class="form-actions">
+        <button class="btn-ghost" onclick="openAddFor=null;render()">취소</button>
+        <button class="btn-primary" onclick="saveCustom('${kid}')">저장</button>
+      </div>
+    </div>
+  ` : `<button class="text-action" onclick="openAddFor='${kid}';render()">+ 직접 일정 추가</button>`;
+
+  return `
+    <div class="kid-board ${isSiyeon ? 'siyeon' : 'jiyu'}">
+      <div class="kid-board-banner">
+        <div class="kid-title">
+          <span class="kid-name">${name}</span>
+          <span class="kid-meta">${grade} · ${termLabel}</span>
+        </div>
+        <div class="progress-mini">${doneCount}/${all.length}</div>
+      </div>
+      <div class="kid-board-body">
+        ${bodyHtml}
+        ${addBox}
+      </div>
+    </div>
+  `;
+}
+
+function renderToday() {
+  const cols = document.getElementById('todayColumns');
+  const kids = activeKid === 'all' ? ['siyeon', 'jiyu'] : [activeKid];
+  cols.className = `kids-columns ${kids.length === 2 ? 'both' : ''}`;
+  cols.innerHTML = kids.map(renderKidSection).join('');
+}
+
+function renderWeek() {
+  const grid = document.getElementById('weekGrid');
+  const all = getAllSchedules().filter(s => activeKid === 'all' || s.kid === activeKid);
+
+  grid.innerHTML = DAYS.map(d => {
+    const items = all.filter(s => s.day === d.key);
+    const isT = !isWeekend && d.key === todayDayKey;
+    const html = items.map(s => `
+      <div class="week-item ${s.kid}">
+        <div class="week-item-top">
+          <span>${s.start}${s.end !== s.start ? '~' + s.end : ''}</span>
+          <span>${s.kid === 'siyeon' ? '시연' : '지유'}</span>
+        </div>
+        <div class="week-item-name">${escapeHtml(s.title)}</div>
+      </div>
+    `).join('') || '<div class="sched-note">일정 없음</div>';
+
+    return `
+      <div class="week-day-col ${isT ? 'is-today' : ''}">
+        <div class="week-day-title">
+          <span>${d.full}</span>
+          ${isT ? '<span class="now-badge">오늘</span>' : ''}
+        </div>
+        ${html}
+      </div>
+    `;
+  }).join('');
+}
+
+function getChecklistItems(kid) {
+  let custom = [];
+  try {
+    custom = JSON.parse(localStorage.getItem(`cl_custom_${kid}`) || '[]');
+  } catch {}
+  const removed = JSON.parse(localStorage.getItem(`cl_removed_${kid}`) || '[]');
+  return [...DEFAULT_CHECKLISTS[kid], ...custom].filter(i => !removed.includes(i.id));
+}
+
+function renderChecklists() {
+  ['siyeon', 'jiyu'].forEach(kid => {
+    const wrap = document.getElementById(`cl-${kid}`);
+    const items = getChecklistItems(kid);
+    wrap.innerHTML = items.map(item => {
+      const done = localStorage.getItem(`cl_done_${item.id}`) === '1';
+      return `
+        <div class="cl-row ${done ? 'done' : ''}">
+          <button class="check-circle" onclick="toggleChecklist('${item.id}')" aria-label="체크">✓</button>
+          <div class="cl-text">${escapeHtml(item.text)}</div>
+          <button class="del-link" onclick="removeChecklist('${kid}', '${item.id}')" title="삭제">×</button>
+        </div>
+      `;
+    }).join('') || '<div class="sched-note">체크리스트가 비어 있어요.</div>';
+  });
+}
+
+function toggleChecklist(id) {
+  const k = `cl_done_${id}`;
+  if (localStorage.getItem(k) === '1') localStorage.removeItem(k);
+  else localStorage.setItem(k, '1');
+  renderChecklists();
+}
+
+function addChecklist(kid) {
+  const input = document.getElementById(`cl-input-${kid}`);
+  const text = input.value.trim();
+  if (!text) return;
+  let custom = [];
+  try { custom = JSON.parse(localStorage.getItem(`cl_custom_${kid}`) || '[]'); } catch {}
+  custom.push({ id: `cl-${Date.now()}`, text });
+  localStorage.setItem(`cl_custom_${kid}`, JSON.stringify(custom));
+  input.value = '';
+  renderChecklists();
+}
+
+function removeChecklist(kid, id) {
+  const removed = JSON.parse(localStorage.getItem(`cl_removed_${kid}`) || '[]');
+  if (!removed.includes(id)) removed.push(id);
+  localStorage.setItem(`cl_removed_${kid}`, JSON.stringify(removed));
+  renderChecklists();
+}
+
+function saveCustom(kid) {
+  const title = document.getElementById(`add-title-${kid}`).value.trim();
+  const start = document.getElementById(`add-start-${kid}`).value;
+  const end = document.getElementById(`add-end-${kid}`).value;
+  const cat = document.getElementById(`add-cat-${kid}`).value;
+  const note = document.getElementById(`add-note-${kid}`).value.trim();
+  if (!title || !start) return;
+
+  const list = getCustomSchedules();
+  list.push({
+    id: `custom-${Date.now()}`,
+    kid,
+    term: activeTerm,
+    day: activeDay,
+    start,
+    end: end || start,
+    title,
+    cat,
+    note,
+    custom: true
+  });
+  saveCustomSchedules(list);
+  openAddFor = null;
+  render();
+}
+
+function deleteCustom(id) {
+  const list = getCustomSchedules().filter(s => s.id !== id);
+  saveCustomSchedules(list);
+  render();
+}
+
+function setDay(dayKey) {
+  activeDay = dayKey;
+  sessionStorage.setItem('day', dayKey);
+  openAddFor = null;
+  render();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function render() {
+  document.getElementById('todayLabel').textContent = formatTodayHeader();
+
+  document.getElementById('termSelect').value = activeTerm;
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === activeView);
+  });
+  document.querySelectorAll('.kid-link').forEach(b => {
+    b.classList.toggle('active', b.dataset.kid === activeKid);
+  });
+
+  const isMore = activeView === 'more';
+  document.getElementById('termSelect').classList.toggle('hidden', isMore);
+  document.getElementById('subToolbar').classList.toggle('hidden', isMore);
+  document.getElementById('dayStrip').classList.toggle('hidden', activeView !== 'today');
+
+  document.getElementById('view-today').classList.toggle('hidden', activeView !== 'today');
+  document.getElementById('view-week').classList.toggle('hidden', activeView !== 'week');
+  document.getElementById('view-more').classList.toggle('hidden', activeView !== 'more');
+
+  renderDayStrip();
+  if (activeView === 'today') renderToday();
+  else if (activeView === 'week') renderWeek();
+  else renderChecklists();
+}
+
+document.getElementById('termSelect').addEventListener('change', (e) => {
+  activeTerm = e.target.value;
+  sessionStorage.setItem('active_term', activeTerm);
+  openAddFor = null;
+  render();
+});
+
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeView = btn.dataset.view;
+    sessionStorage.setItem('view', activeView);
+    render();
+  });
+});
+
+document.querySelectorAll('.kid-link').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeKid = btn.dataset.kid;
+    sessionStorage.setItem('kid', activeKid);
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
